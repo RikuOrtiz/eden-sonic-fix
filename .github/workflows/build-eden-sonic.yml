@@ -1,0 +1,144 @@
+name: Build Eden Sonic Fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Eden source
+        uses: actions/checkout@v4
+        with:
+          repository: eden-emulator/mirror
+          ref: 68fa356a36f2687b16ad183153e718d292e5849e
+          fetch-depth: 0
+
+      - name: Apply the Sonic shadow fix
+        run: |
+          base64 -d > ../sonic.patch <<'PATCH'
+          ZGlmZiAtLWdpdCBhL3NyYy9hbmRyb2lkL2FwcC9idWlsZC5ncmFkbGUua3RzIGIvc3JjL2FuZHJv
+          aWQvYXBwL2J1aWxkLmdyYWRsZS5rdHMKaW5kZXggOTg0NDE0YS4uNDk2MjcyZiAxMDA2NDQKLS0t
+          IGEvc3JjL2FuZHJvaWQvYXBwL2J1aWxkLmdyYWRsZS5rdHMKKysrIGIvc3JjL2FuZHJvaWQvYXBw
+          L2J1aWxkLmdyYWRsZS5rdHMKQEAgLTE4MiwxMiArMTgyLDE0IEBAIGFuZHJvaWQgewogICAgIGZs
+          YXZvckRpbWVuc2lvbnMuYWRkKCJ2ZXJzaW9uIikKICAgICBwcm9kdWN0Rmxhdm9ycyB7CiAgICAg
+          ICAgIGNyZWF0ZSgibWFpbmxpbmUiKSB7Ci0gICAgICAgICAgICBtYW5pZmVzdFBsYWNlaG9sZGVy
+          cyArPSBtYXBPZigiYXBwTmFtZUJhc2UiIHRvICJFZGVuIikKKyAgICAgICAgICAgIG1hbmlmZXN0
+          UGxhY2Vob2xkZXJzICs9IG1hcE9mKCJhcHBOYW1lQmFzZSIgdG8gIkVkZW4gU29uaWMgRml4IikK
+          ICAgICAgICAgICAgIGRpbWVuc2lvbiA9ICJ2ZXJzaW9uIgogICAgICAgICAgICAgaXNEZWZhdWx0
+          ID0gdHJ1ZQogICAgICAgICAgICAgbWluU2RrID0gMzMKKyAgICAgICAgICAgIC8vIEluc3RhbGxz
+          IG5leHQgdG8gdGhlIG9mZmljaWFsIEVkZW4gaW5zdGVhZCBvZiByZXBsYWNpbmcgaXQuCisgICAg
+          ICAgICAgICBhcHBsaWNhdGlvbklkU3VmZml4ID0gIi5zb25pY2ZpeCIKIAotICAgICAgICAgICAg
+          cmVzVmFsdWUoInN0cmluZyIsICJhcHBfbmFtZV9zdWZmaXhlZCIsICJFZGVuIikKKyAgICAgICAg
+          ICAgIHJlc1ZhbHVlKCJzdHJpbmciLCAiYXBwX25hbWVfc3VmZml4ZWQiLCAiRWRlbiBTb25pYyBG
+          aXgiKQogCiAgICAgICAgICAgICBuZGsgewogICAgICAgICAgICAgICAgIGFiaUZpbHRlcnMgKz0g
+          bGlzdE9mKCJhcm02NC12OGEiKQpkaWZmIC0tZ2l0IGEvc3JjL3NoYWRlcl9yZWNvbXBpbGVyL0NN
+          YWtlTGlzdHMudHh0IGIvc3JjL3NoYWRlcl9yZWNvbXBpbGVyL0NNYWtlTGlzdHMudHh0CmluZGV4
+          IDEwOWQ3OTAuLjFlNDUwYzggMTAwNjQ0Ci0tLSBhL3NyYy9zaGFkZXJfcmVjb21waWxlci9DTWFr
+          ZUxpc3RzLnR4dAorKysgYi9zcmMvc2hhZGVyX3JlY29tcGlsZXIvQ01ha2VMaXN0cy50eHQKQEAg
+          LTE3NSw2ICsxNzUsNyBAQCBhZGRfbGlicmFyeShzaGFkZXJfcmVjb21waWxlciBTVEFUSUMKICAg
+          ICBpcl9vcHQvZHVhbF92ZXJ0ZXhfcGFzcy5jcHAKICAgICBpcl9vcHQvZ2VvbWV0cnlfY29tcGFj
+          dGlvbl9wYXNzLmNwcAogICAgIGlyX29wdC9nbG9iYWxfbWVtb3J5X3RvX3N0b3JhZ2VfYnVmZmVy
+          X3Bhc3MuY3BwCisgICAgaXJfb3B0L2hhbGZ3YXlfdW5vcm1fcGFzcy5jcHAKICAgICBpcl9vcHQv
+          aWRlbnRpdHlfcmVtb3ZhbF9wYXNzLmNwcAogICAgIGlyX29wdC9sYXllcl9wYXNzLmNwcAogICAg
+          IGlyX29wdC9sb3dlcl9mcDE2X3RvX2ZwMzIuY3BwCmRpZmYgLS1naXQgYS9zcmMvc2hhZGVyX3Jl
+          Y29tcGlsZXIvZnJvbnRlbmQvbWF4d2VsbC90cmFuc2xhdGVfcHJvZ3JhbS5jcHAgYi9zcmMvc2hh
+          ZGVyX3JlY29tcGlsZXIvZnJvbnRlbmQvbWF4d2VsbC90cmFuc2xhdGVfcHJvZ3JhbS5jcHAKaW5k
+          ZXggMGNjNGIzYi4uYWU2NzZjNCAxMDA2NDQKLS0tIGEvc3JjL3NoYWRlcl9yZWNvbXBpbGVyL2Zy
+          b250ZW5kL21heHdlbGwvdHJhbnNsYXRlX3Byb2dyYW0uY3BwCisrKyBiL3NyYy9zaGFkZXJfcmVj
+          b21waWxlci9mcm9udGVuZC9tYXh3ZWxsL3RyYW5zbGF0ZV9wcm9ncmFtLmNwcApAQCAtMzkwLDYg
+          KzM5MCw4IEBAIElSOjpQcm9ncmFtIFRyYW5zbGF0ZVByb2dyYW0oT2JqZWN0UG9vbDxJUjo6SW5z
+          dD4mIGluc3RfcG9vbCwgT2JqZWN0UG9vbDxJUjo6QmxvCiAKICAgICBPcHRpbWl6YXRpb246OkNv
+          bnN0YW50UHJvcGFnYXRpb25QYXNzKGVudiwgcHJvZ3JhbSk7CiAKKyAgICBPcHRpbWl6YXRpb246
+          OkhhbGZ3YXlVbm9ybVBhc3MocHJvZ3JhbSk7CisKICAgICBPcHRpbWl6YXRpb246OlBvc2l0aW9u
+          UGFzcyhlbnYsIHByb2dyYW0pOwogCiAgICAgT3B0aW1pemF0aW9uOjpHbG9iYWxNZW1vcnlUb1N0
+          b3JhZ2VCdWZmZXJQYXNzKHByb2dyYW0sIG5vcm1hbGl6ZWRfaG9zdF9pbmZvKTsKZGlmZiAtLWdp
+          dCBhL3NyYy9zaGFkZXJfcmVjb21waWxlci9pcl9vcHQvaGFsZndheV91bm9ybV9wYXNzLmNwcCBi
+          L3NyYy9zaGFkZXJfcmVjb21waWxlci9pcl9vcHQvaGFsZndheV91bm9ybV9wYXNzLmNwcApuZXcg
+          ZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwLi5mZDNkNjFhCi0tLSAvZGV2L251bGwKKysr
+          IGIvc3JjL3NoYWRlcl9yZWNvbXBpbGVyL2lyX29wdC9oYWxmd2F5X3Vub3JtX3Bhc3MuY3BwCkBA
+          IC0wLDAgKzEsNjIgQEAKKy8vIFNQRFgtRmlsZUNvcHlyaWdodFRleHQ6IENvcHlyaWdodCAyMDI2
+          IEVkZW4gRW11bGF0b3IgUHJvamVjdAorLy8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0z
+          LjAtb3ItbGF0ZXIKKworI2luY2x1ZGUgPGNtYXRoPgorCisjaW5jbHVkZSAiY29tbW9uL2xvZ2dp
+          bmcuaCIKKyNpbmNsdWRlICJzaGFkZXJfcmVjb21waWxlci9mcm9udGVuZC9pci9iYXNpY19ibG9j
+          ay5oIgorI2luY2x1ZGUgInNoYWRlcl9yZWNvbXBpbGVyL2Zyb250ZW5kL2lyL3ZhbHVlLmgiCisj
+          aW5jbHVkZSAic2hhZGVyX3JlY29tcGlsZXIvaXJfb3B0L3Bhc3Nlcy5oIgorCisvLyBIZWRnZWhv
+          ZyBFbmdpbmUgMiBnYW1lcyAoU29uaWMgRnJvbnRpZXJzIGFtb25nIHRoZW0pIHN0b3JlIGEgZmxh
+          Z3MgYnl0ZSBpbiBhbiA4LWJpdCBVTk9STQorLy8gcmVuZGVyIHRhcmdldCBieSB3cml0aW5nIGV4
+          YWN0bHkgKG4gKyAwLjUpIC8gMjU1LiBXaXRoIG4gZXZlbiB0aGUgY29uc29sZSBzdG9yZXMgbiwg
+          d2hpbGUKKy8vIEFkcmVubyBzdG9yZXMgbiArIDEuIFRoYXQgc2V0cyBhIGZsYWcgYml0IHdoaWNo
+          IG1ha2VzIHRoZSBsaWdodGluZyBwYXNzIHNraXAgYW1iaWVudCBsaWdodCwKKy8vIHNvIGV2ZXJ5
+          dGhpbmcgb3V0IG9mIGRpcmVjdCBzdW5saWdodCB0dXJucyBibGFjay4gV3JpdGluZyBuIC8gMjU1
+          IGdpdmVzIG4gb24gZWl0aGVyIEdQVS4KKy8vCisvLyBTYW1lIGlkZWEgYXMgdW5vcm1fdGllX3J0
+          bmUgaW4gUGVhbnV0cyBOYXRpdmUgKGlnYXdhNi9wZWFudXRzLW5hdGl2ZSMxNjc5KS4KKworbmFt
+          ZXNwYWNlIFNoYWRlcjo6T3B0aW1pemF0aW9uIHsKK25hbWVzcGFjZSB7Cit2b2lkIEZpeE9wZXJh
+          bmQoSVI6Okluc3QmIGluc3QsIHNpemVfdCBpbmRleCwgaW50IGRlcHRoKSB7CisgICAgY29uc3Qg
+          SVI6OlZhbHVlIHZhbHVle2luc3QuQXJnKGluZGV4KS5SZXNvbHZlKCl9OworICAgIGlmICghdmFs
+          dWUuSXNJbW1lZGlhdGUoKSkgeworICAgICAgICAvLyBUaGUgY29uc3RhbnQgbWF5IGJlIHBpY2tl
+          ZCBieSBhIGJyYW5jaC4gT25seSByZXdyaXRlIHZhbHVlcyBub3RoaW5nIGVsc2UgcmVhZHMuCisg
+          ICAgICAgIElSOjpJbnN0KiBjb25zdCBwcm9kdWNlcnt2YWx1ZS5JbnN0KCl9OworICAgICAgICBp
+          ZiAoZGVwdGggPiAwICYmIHByb2R1Y2VyLT5Vc2VDb3VudCgpID09IDEgJiYKKyAgICAgICAgICAg
+          IChJUjo6SXNQaGkoKnByb2R1Y2VyKSB8fCBwcm9kdWNlci0+R2V0T3Bjb2RlKCkgPT0gSVI6Ok9w
+          Y29kZTo6U2VsZWN0RjMyKSkgeworICAgICAgICAgICAgY29uc3Qgc2l6ZV90IGZpcnN0e0lSOjpJ
+          c1BoaSgqcHJvZHVjZXIpID8gc2l6ZV90ezB9IDogc2l6ZV90ezF9fTsKKyAgICAgICAgICAgIGZv
+          ciAoc2l6ZV90IGFyZyA9IGZpcnN0OyBhcmcgPCBwcm9kdWNlci0+TnVtQXJncygpOyArK2FyZykg
+          eworICAgICAgICAgICAgICAgIEZpeE9wZXJhbmQoKnByb2R1Y2VyLCBhcmcsIGRlcHRoIC0gMSk7
+          CisgICAgICAgICAgICB9CisgICAgICAgIH0KKyAgICAgICAgcmV0dXJuOworICAgIH0KKyAgICBp
+          ZiAodmFsdWUuVHlwZSgpICE9IElSOjpUeXBlOjpGMzIpIHsKKyAgICAgICAgcmV0dXJuOworICAg
+          IH0KKyAgICBjb25zdCBmbG9hdCBzY2FsZWR7dmFsdWUuRjMyKCkgKiAyNTUuMGZ9OworICAgIGNv
+          bnN0IGZsb2F0IGNvZGV7c3RkOjpmbG9vcihzY2FsZWQpfTsKKyAgICBpZiAoIShjb2RlID49IDAu
+          MGYgJiYgY29kZSA8IDI1NS4wZikgfHwgc3RkOjphYnMoc2NhbGVkIC0gY29kZSAtIDAuNWYpID4g
+          MS4wZS00ZiB8fAorICAgICAgICAoc3RhdGljX2Nhc3Q8aW50Pihjb2RlKSAmIDEpICE9IDApIHsK
+          KyAgICAgICAgcmV0dXJuOworICAgIH0KKyAgICBpbnN0LlNldEFyZyhpbmRleCwgSVI6OlZhbHVl
+          e2NvZGUgLyAyNTUuMGZ9KTsKKyAgICBMT0dfSU5GTyhTaGFkZXIsICJSb3VuZGVkIGhhbGZ3YXkg
+          VU5PUk04IG91dHB1dCB7fSAvIDI1NSBkb3duIHRvIGV2ZW4iLAorICAgICAgICAgICAgIGNvZGUg
+          KyAwLjVmKTsKK30KK30gLy8gQW5vbnltb3VzIG5hbWVzcGFjZQorCit2b2lkIEhhbGZ3YXlVbm9y
+          bVBhc3MoSVI6OlByb2dyYW0mIHByb2dyYW0pIHsKKyAgICBpZiAocHJvZ3JhbS5zdGFnZSAhPSBT
+          dGFnZTo6RnJhZ21lbnQpIHsKKyAgICAgICAgcmV0dXJuOworICAgIH0KKyAgICBmb3IgKElSOjpC
+          bG9jayogY29uc3QgYmxvY2sgOiBwcm9ncmFtLnBvc3Rfb3JkZXJfYmxvY2tzKSB7CisgICAgICAg
+          IGZvciAoSVI6Okluc3QmIGluc3QgOiBibG9jay0+SW5zdHJ1Y3Rpb25zKCkpIHsKKyAgICAgICAg
+          ICAgIGlmIChpbnN0LkdldE9wY29kZSgpID09IElSOjpPcGNvZGU6OlNldEZyYWdDb2xvcikgewor
+          ICAgICAgICAgICAgICAgIEZpeE9wZXJhbmQoaW5zdCwgMiwgNCk7CisgICAgICAgICAgICB9Cisg
+          ICAgICAgIH0KKyAgICB9Cit9CisKK30gLy8gbmFtZXNwYWNlIFNoYWRlcjo6T3B0aW1pemF0aW9u
+          CmRpZmYgLS1naXQgYS9zcmMvc2hhZGVyX3JlY29tcGlsZXIvaXJfb3B0L3Bhc3Nlcy5oIGIvc3Jj
+          L3NoYWRlcl9yZWNvbXBpbGVyL2lyX29wdC9wYXNzZXMuaAppbmRleCBiZjMyNWE0Li4xMzEzMjlh
+          IDEwMDY0NAotLS0gYS9zcmMvc2hhZGVyX3JlY29tcGlsZXIvaXJfb3B0L3Bhc3Nlcy5oCisrKyBi
+          L3NyYy9zaGFkZXJfcmVjb21waWxlci9pcl9vcHQvcGFzc2VzLmgKQEAgLTIxLDYgKzIxLDcgQEAg
+          dm9pZCBDb25zdGFudFByb3BhZ2F0aW9uUGFzcyhFbnZpcm9ubWVudCYgZW52LCBJUjo6UHJvZ3Jh
+          bSYgcHJvZ3JhbSk7CiB2b2lkIERlYWRDb2RlRWxpbWluYXRpb25QYXNzKElSOjpQcm9ncmFtJiBw
+          cm9ncmFtKTsKIHZvaWQgR2VvbWV0cnlDb21wYWN0aW9uUGFzcyhJUjo6UHJvZ3JhbSYgcHJvZ3Jh
+          bSwgY29uc3QgSG9zdFRyYW5zbGF0ZUluZm8mIGhvc3RfaW5mbyk7CiB2b2lkIEdsb2JhbE1lbW9y
+          eVRvU3RvcmFnZUJ1ZmZlclBhc3MoSVI6OlByb2dyYW0mIHByb2dyYW0sIGNvbnN0IEhvc3RUcmFu
+          c2xhdGVJbmZvJiBob3N0X2luZm8pOwordm9pZCBIYWxmd2F5VW5vcm1QYXNzKElSOjpQcm9ncmFt
+          JiBwcm9ncmFtKTsKIHZvaWQgSWRlbnRpdHlSZW1vdmFsUGFzcyhJUjo6UHJvZ3JhbSYgcHJvZ3Jh
+          bSk7CiB2b2lkIExvd2VyRnA2NFRvRnAzMihJUjo6UHJvZ3JhbSYgcHJvZ3JhbSk7CiB2b2lkIExv
+          d2VyRnAxNlRvRnAzMihJUjo6UHJvZ3JhbSYgcHJvZ3JhbSk7Cg==
+          PATCH
+          git apply --verbose ../sonic.patch
+
+      - name: Free space and install glslang
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370" "platforms;android-36" > /dev/null
+
+      - name: Build APK
+        run: .ci/android/build.sh -t standard -b Release
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "sonicfix-${{ github.run_number }}" artifacts/*.apk \
+            --repo "$GITHUB_REPOSITORY" --title "Eden Sonic Fix ${{ github.run_number }}" \
+            --notes "Eden 68fa356 + Sonic Frontiers shadow fix (GPL-3.0)"
